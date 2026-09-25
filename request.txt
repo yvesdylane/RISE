@@ -1,0 +1,20 @@
+# RISE Social Nexus - Landing Page Endpoints
+
+Static marketing site. No API endpoints exist. All interactions are client-side
+(theme toggle, anchor navigation, subscribe form which prevents default submit).
+
+## Routes (GET)
+
+1. **`/`**
+   - Description: Landing page (hero, problem, journey, features, audience, playbook, story, mission/vision, team, CTA, footer).
+   - Headers: none required.
+   - Expected: HTTP 200, HTML document. Title: "RISE Social Nexus - The All-in-One African Ecosystem".
+
+## Anchor navigation (same page)
+
+- `#hero`, `#problem`, `#solution`, `#features`, `#who-its-for`, `#playbook`, `#story`, `#team`, `#get-started`, `#contact`
+
+## Client-side behaviors
+
+- Theme toggle button (`aria-label="Toggle theme"`) toggles `dark` class on `<html>`, persisted in `localStorage` key `rise-theme`.
+- Newsletter form (`#footer-email`) prevents default submission (no endpoint yet).
