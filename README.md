@@ -1,48 +1,49 @@
 # RISE Social Nexus - Landing Page
 
-Single-page marketing site for RISE, token-faithful to the approved Stitch design.
-Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, TypeScript.
-
-## Stack
-
-- Next.js 16.3.5, React 19, TypeScript (strict)
-- Tailwind CSS v4 (design tokens in `app/globals.css`, `@theme inline`)
-- Material Symbols icon glyphs are replaced by **lucide-react** (bundled SVG icons, no webfont)
-- Plus Jakarta Sans (`next/font/google`)
-- Vitest 5 + Testing Library + jsdom for unit/component tests
-- Playwright for E2E
+Single-page marketing site for RISE, in English and French.
+Built with Next.js 16 (App Router), React 19 and TypeScript, with plain CSS.
 
 ## Scripts
 
 ```bash
-npm run dev        # development server
-npm run build      # production build
-npm run start      # serve production build
-npm run lint       # eslint
-npx vitest run     # unit/component tests
-npx tsc --noEmit   # typecheck
-npx playwright test  # E2E (requires: npm run build, npx playwright install chromium)
+npm run dev          # development server
+npm run build        # production build
+npm run start        # serve production build
+npm run lint         # eslint
+npx vitest run       # unit/component tests
+npx tsc --noEmit     # typecheck (run `npx next typegen` first on a fresh clone)
+npx playwright test  # E2E (requires: npm run build, npx playwright install firefox)
 ```
 
 ## Structure
 
-- `app/` - layout, page composition, global tokens (`globals.css`)
-- `components/ui/` - reusable primitives (Button, Badge, Card, StepBadge, SectionHeading, Reveal, Icon, ThemeToggle)
-- `components/sections/` - one file per landing section (Navbar, Hero, Problem, Journey, Features, Audience, Playbook, Story, MissionVision, Team, Cta, Footer)
-- `components/visual/` - SVG/CSS art (Logo, HeroIllustration, AppPreview)
-- `hooks/` - `useTheme`, `useReveal`
-- `lib/` - `site-content.ts` (all copy, authoritative), `types.ts`
-- `tests/` - Vitest suites
-- `e2e/` - Playwright specs
-- `request.txt` - endpoint record (static site, no API)
+- `proxy.ts` - sends `/` to `/en` or `/fr` (saved choice, then browser language)
+- `app/[lang]/` - root layout (fonts, theme script, metadata) and the page
+- `app/manifest.ts` - web app manifest for the "Get RISE" install button
+- `app/globals.css` - all styles and design tokens
+- `components/sections/` - one file per section (Navbar, Hero, Problem, FeatureOrbit, Journey, Community, Audience, Guide, Mission, FinalCta, Footer)
+- `components/install/` - install prompt handling and the manual install guide
+- `components/ui/` - Logo, LanguageSwitch, ThemeToggle
+- `components/visual/` - hero sun art, feature icons, phone mock-up screens
+- `lib/i18n/` - `en.ts` (defines the shape) and `fr.ts`; all page copy lives here
+- `lib/media.ts` - photo lists
+- `public/images/` - photos (free Pexels photos, illustrative); `public/icons/` - app icons
+- `tests/`, `e2e/` - Vitest and Playwright suites
 
-## Theme
+## Adding or changing text
 
-Light/dark toggle persists to `localStorage` key `rise-theme`; first visit follows
-system preference via a pre-hydration inline script (no flash of wrong theme).
+Edit the same key in `lib/i18n/en.ts` and `lib/i18n/fr.ts`. The French file is typed
+against the English one, and `tests/lib/i18n.test.ts` fails if the two drift apart.
 
 ## Design
 
-The approved design spec lives in `docs/superpowers/specs/2026-09-21-rise-social-nexus-landing-design.md`.
-Original image assets were unavailable, so logo, hero art, and the phone mockup are
-recreated with inline SVG/CSS using the design's Material color tokens.
+- Brand blue `#2563eb`, deep blue `#0a1a4a`, coral accent `#ff7a45`; Unbounded + DM Sans.
+- Night mode: `<html data-theme="dark">`, saved in `localStorage` (`rise-theme`).
+- The feature wheel (`FeatureOrbit`) is scroll-driven: the section is `9 x 55svh` tall with a
+  sticky stage; items travel along an arc and the active one is shown large beside it.
+
+## Still to do
+
+- Replace the placeholder app icons in `public/icons/` with the real logo.
+- Point "Privacy policy" and "Terms of service" at real pages.
+- Swap stock photos for photos of the real RISE community when available.
