@@ -27,7 +27,7 @@ const fr: Dictionary = {
     title: "Chaque connexion est une opportunité.",
     lede: "RISE réunit les personnes, talents, créateurs et entrepreneurs africains dans un même espace : fil d'actualité, messagerie, communautés, reels, marketplace et réseau professionnel, dans une seule application.",
     secondary: "Découvrir l'application",
-    note: "S'installe directement depuis votre navigateur, sur tous les téléphones. Aucun store nécessaire.",
+    note: "S'ouvre directement dans votre navigateur, sur tous les téléphones. Aucun store nécessaire.",
   },
   problem: {
     title: "Votre réseau est éparpillé dans cinq applis.",
@@ -136,15 +136,8 @@ const fr: Dictionary = {
   },
   cta: {
     title: "Grandissez avec votre communauté.",
-    lede: "Gratuit, sur iPhone et Android. Ajoutez RISE à votre écran d'accueil en deux gestes.",
+    lede: "Gratuit, sur iPhone et Android. Ouvrez-la dans votre navigateur et ajoutez-la à votre écran d'accueil.",
     alt: "Deux jeunes amis riant devant un téléphone",
-  },
-  install: {
-    title: "Ajouter RISE à votre téléphone",
-    body: "Votre navigateur ne propose pas l'installation en un geste. Voici comment l'ajouter vous-même :",
-    ios: ["Sur iPhone (Safari) : touchez Partager, puis ", "Sur l'écran d'accueil", "."],
-    android: ["Sur Android (Chrome) : ouvrez le menu, puis ", "Installer l'application", "."],
-    close: "Compris",
   },
   footer: {
     description: "La plateforme sociale et professionnelle qui rapproche les personnes, talents, créateurs et entrepreneurs africains.",

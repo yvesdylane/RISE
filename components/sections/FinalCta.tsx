@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Dictionary } from "@/lib/i18n";
 import { ctaPhoto, photo } from "@/lib/media";
-import { GetRiseButton } from "@/components/install/GetRiseButton";
+import { GetRiseLink } from "@/components/ui/GetRiseLink";
 
 export function FinalCta({ t, getRise }: { t: Dictionary["cta"]; getRise: string }) {
   return (
@@ -11,7 +11,7 @@ export function FinalCta({ t, getRise }: { t: Dictionary["cta"]; getRise: string
           <h2>{t.title}</h2>
           <p className="lede">{t.lede}</p>
           <div className="cta-row">
-            <GetRiseButton label={getRise} />
+            <GetRiseLink label={getRise} />
           </div>
         </div>
         <div className="cta-pic">

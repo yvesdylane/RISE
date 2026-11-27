@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n";
-import { GetRiseButton } from "@/components/install/GetRiseButton";
+import { GetRiseLink } from "@/components/ui/GetRiseLink";
 
 export function Guide({ t, getRise }: { t: Dictionary["guide"]; getRise: string }) {
   return (
@@ -9,7 +9,7 @@ export function Guide({ t, getRise }: { t: Dictionary["guide"]; getRise: string 
           <h2>{t.title}</h2>
           <p className="lede">{t.lede}</p>
           <div className="cta-row">
-            <GetRiseButton label={getRise} />
+            <GetRiseLink label={getRise} />
           </div>
         </div>
         <ol className="steps">

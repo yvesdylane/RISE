@@ -7,6 +7,7 @@ Built with Next.js 16 (App Router), React 19 and TypeScript, with plain CSS.
 
 ```bash
 npm run dev          # development server
+npm run dev:clean    # development server with a fresh dev cache (see Troubleshooting)
 npm run build        # production build
 npm run start        # serve production build
 npm run lint         # eslint
@@ -19,16 +20,27 @@ npx playwright test  # E2E (requires: npm run build, npx playwright install fire
 
 - `proxy.ts` - sends `/` to `/en` or `/fr` (saved choice, then browser language)
 - `app/[lang]/` - root layout (fonts, theme script, metadata) and the page
-- `app/manifest.ts` - web app manifest for the "Get RISE" install button
 - `app/globals.css` - all styles and design tokens
 - `components/sections/` - one file per section (Navbar, Hero, Problem, FeatureOrbit, Journey, Community, Audience, Guide, Mission, FinalCta, Footer)
-- `components/install/` - install prompt handling and the manual install guide
-- `components/ui/` - Logo, LanguageSwitch, ThemeToggle
+- `components/ui/` - Logo, LanguageSwitch, ThemeToggle, GetRiseLink
 - `components/visual/` - hero sun art, feature icons, phone mock-up screens
 - `lib/i18n/` - `en.ts` (defines the shape) and `fr.ts`; all page copy lives here
 - `lib/media.ts` - photo lists
-- `public/images/` - photos (free Pexels photos, illustrative); `public/icons/` - app icons
+- `lib/site.ts` - address of the RISE web app
+- `public/images/` - photos (free Pexels photos, illustrative)
 - `tests/`, `e2e/` - Vitest and Playwright suites
+
+## "Get RISE" and the web app
+
+The RISE app is a separate web app; every "Get RISE" button links to it, and the app
+handles sign-up and its own install prompt. Set its address at build time:
+
+```bash
+cp .env.example .env.local
+# then edit: NEXT_PUBLIC_RISE_APP_URL=https://...
+```
+
+Until it is set, the buttons scroll to the download section.
 
 ## Adding or changing text
 
@@ -42,8 +54,15 @@ against the English one, and `tests/lib/i18n.test.ts` fails if the two drift apa
 - The feature wheel (`FeatureOrbit`) is scroll-driven: the section is `9 x 55svh` tall with a
   sticky stage; items travel along an arc and the active one is shown large beside it.
 
+## Troubleshooting
+
+- **Turbopack "FATAL ... Failed to write app endpoint" in `npm run dev`, with the page
+  reloading over and over:** the dev cache in `.next/dev` still refers to routes that no
+  longer exist (for example after the move from `app/page.tsx` to `app/[lang]/page.tsx`).
+  Stop the server and run `npm run dev:clean`, then reload the browser tab.
+
 ## Still to do
 
-- Replace the placeholder app icons in `public/icons/` with the real logo.
+- Set `NEXT_PUBLIC_RISE_APP_URL` once the web app's address is decided.
 - Point "Privacy policy" and "Terms of service" at real pages.
 - Swap stock photos for photos of the real RISE community when available.

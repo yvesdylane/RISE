@@ -1,5 +1,5 @@
 import type { Dictionary } from "@/lib/i18n";
-import { GetRiseButton } from "@/components/install/GetRiseButton";
+import { GetRiseLink } from "@/components/ui/GetRiseLink";
 import { SunArt } from "@/components/visual/SunArt";
 
 export function Hero({ t }: { t: Dictionary }) {
@@ -10,7 +10,7 @@ export function Hero({ t }: { t: Dictionary }) {
           <h1>{t.hero.title}</h1>
           <p className="lede">{t.hero.lede}</p>
           <div className="cta-row">
-            <GetRiseButton label={t.getRise} />
+            <GetRiseLink label={t.getRise} />
             <a className="btn line" href="#features">
               {t.hero.secondary}
             </a>

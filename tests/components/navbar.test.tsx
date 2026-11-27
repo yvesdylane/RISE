@@ -3,17 +3,11 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { getDictionary } from "@/lib/i18n";
 import { Navbar } from "@/components/sections/Navbar";
-import { InstallProvider } from "@/components/install/InstallProvider";
 
 const replace = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 
-const renderNav = (locale: "en" | "fr") =>
-  render(
-    <InstallProvider>
-      <Navbar t={getDictionary(locale)} locale={locale} />
-    </InstallProvider>,
-  );
+const renderNav = (locale: "en" | "fr") => render(<Navbar t={getDictionary(locale)} locale={locale} />);
 
 describe("Navbar", () => {
   beforeEach(() => {
@@ -26,7 +20,7 @@ describe("Navbar", () => {
   it("shows translated links and the Get RISE button", () => {
     renderNav("fr");
     expect(screen.getByRole("link", { name: "Fonctionnalités" })).toHaveAttribute("href", "#features");
-    expect(screen.getByRole("button", { name: "Installer RISE" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Installer RISE" })).toBeInTheDocument();
   });
 
   it("marks the current language", () => {

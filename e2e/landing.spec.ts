@@ -63,9 +63,9 @@ test.describe("RISE landing page", () => {
     await expect(html).toHaveAttribute("data-theme", "dark");
   });
 
-  test("Get RISE shows the install guide when no prompt is available", async ({ page }) => {
+  test("Get RISE links to the web app, or to the download section when it is not configured", async ({ page }) => {
     await page.goto("/en");
-    await page.locator("#top").getByRole("button", { name: "Get RISE" }).click();
-    await expect(page.getByRole("dialog", { name: "Add RISE to your phone" })).toBeVisible();
+    const href = await page.locator("#top").getByRole("link", { name: "Get RISE" }).getAttribute("href");
+    expect(href === "#download" || /^https?:\/\//.test(href ?? "")).toBe(true);
   });
 });

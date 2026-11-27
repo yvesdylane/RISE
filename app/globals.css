@@ -309,15 +309,6 @@ blockquote::before { content: "\201C"; display: block; font-size: 96px; line-hei
   .footer .wrap { grid-template-columns: 1fr; }
 }
 
-/* install guide */
-.sheet { position: fixed; inset: 0; z-index: 50; display: grid; place-items: end center; background: rgba(6, 12, 34, 0.55); padding: 16px; }
-.sheet .box { width: min(440px, 100%); background: var(--bg); color: var(--ink); border-radius: 24px; padding: 28px; margin-bottom: max(2vh, 8px); }
-.sheet h3 { font-size: 24px; margin-bottom: 10px; }
-.sheet ol { margin: 14px 0 20px; padding-left: 20px; color: var(--soft); }
-.sheet li { margin-bottom: 6px; }
-.sheet .btn { background: var(--sun); color: #fff; border: 0; }
-@media (min-width: 700px) { .sheet { place-items: center; } }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .swap, .btn { transition: none; }

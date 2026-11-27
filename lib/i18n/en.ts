@@ -29,7 +29,7 @@ const en = {
     title: "Every connection is an opportunity.",
     lede: "RISE brings Africa's people, talents, creators and entrepreneurs into one space: a social feed, messaging, communities, reels, a marketplace and a professional network, in a single app.",
     secondary: "See what's inside",
-    note: "Installs straight from your browser, on any phone. No store needed.",
+    note: "Opens straight in your browser, on any phone. No store needed.",
   },
   problem: {
     title: "Your network lives in five different apps.",
@@ -139,15 +139,8 @@ const en = {
   },
   cta: {
     title: "Rise with your community.",
-    lede: "Free, on iPhone and Android. Add RISE to your home screen in two taps.",
+    lede: "Free, on iPhone and Android. Open it in your browser and add it to your home screen.",
     alt: "Two young friends laughing at a phone",
-  },
-  install: {
-    title: "Add RISE to your phone",
-    body: "Your browser didn't offer a one-tap install, so here is how to add it yourself:",
-    ios: ["On iPhone (Safari): tap Share, then ", "Add to Home Screen", "."],
-    android: ["On Android (Chrome): open the menu, then ", "Install app", "."],
-    close: "Got it",
   },
   footer: {
     description: "The social and professional platform connecting African people, talents, creators and entrepreneurs.",

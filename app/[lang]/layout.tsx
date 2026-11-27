@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { DM_Sans, Unbounded } from "next/font/google";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
-import { InstallProvider } from "@/components/install/InstallProvider";
 import "../globals.css";
 
 const display = Unbounded({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display", display: "swap" });
@@ -20,8 +19,6 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: t.meta.title,
     description: t.meta.description,
     applicationName: "RISE",
-    appleWebApp: { capable: true, title: "RISE", statusBarStyle: "default" },
-    icons: { apple: "/icons/apple-touch-icon.png" },
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
   };
 }
@@ -43,7 +40,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>
-        <InstallProvider>{children}</InstallProvider>
+        {children}
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import type { Dictionary, Locale } from "@/lib/i18n";
-import { GetRiseButton } from "@/components/install/GetRiseButton";
+import { GetRiseLink } from "@/components/ui/GetRiseLink";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
@@ -29,7 +29,7 @@ export function Navbar({ t, locale }: { t: Dictionary; locale: Locale }) {
         </div>
         <LanguageSwitch locale={locale} label={t.nav.language} />
         <ThemeToggle toNight={t.nav.toNight} toLight={t.nav.toLight} />
-        <GetRiseButton label={t.getRise} className="btn sun navget" />
+        <GetRiseLink label={t.getRise} className="btn sun navget" />
       </div>
     </nav>
   );
