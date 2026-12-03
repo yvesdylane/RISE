@@ -1,0 +1,152 @@
+import type { Dictionary } from "./en";
+
+/** French copy. Must keep exactly the same shape as `en.ts`. */
+const fr: Dictionary = {
+  meta: {
+    title: "RISE Social Nexus : chaque connexion est une opportunité",
+    description:
+      "RISE réunit les personnes, talents, créateurs et entrepreneurs africains dans un même espace : fil d'actualité, messagerie, Clans, reels, marketplace et réseau professionnel.",
+  },
+  nav: {
+    label: "Principal",
+    links: {
+      problem: "Pourquoi RISE",
+      features: "Fonctionnalités",
+      journey: "Parcours",
+      community: "Communauté",
+      audience: "Pour qui",
+      guide: "Commencer",
+      mission: "Mission",
+    },
+    language: "Langue",
+    toNight: "Passer en mode nuit",
+    toLight: "Passer en mode clair",
+  },
+  getRise: "Installer RISE",
+  hero: {
+    title: "Chaque connexion est une opportunité.",
+    lede: "RISE réunit les personnes, talents, créateurs et entrepreneurs africains dans un même espace : fil d'actualité, messagerie, communautés, reels, marketplace et réseau professionnel, dans une seule application.",
+    secondary: "Découvrir l'application",
+    note: "S'ouvre directement dans votre navigateur, sur tous les téléphones. Aucun store nécessaire.",
+  },
+  problem: {
+    title: "Votre réseau est éparpillé dans cinq applis.",
+    lede: "Les amis d'un côté, les projets de l'autre, les clients dans vos stories, et des investisseurs introuvables. RISE rassemble tout.",
+    items: [
+      { title: "Discussions éparpillées", body: "Les conversations se perdent dans des groupes sans contexte professionnel." },
+      { title: "Partenaires introuvables", body: "Les entrepreneurs peinent à trouver collaborateurs, cofondateurs et financements." },
+      { title: "Outils dispersés", body: "Travail, amis et business sont répartis entre de nombreuses applis." },
+      { title: "Vendre sans confiance", body: "Vendre via les stories offre peu de visibilité et aucune certification." },
+    ],
+  },
+  features: {
+    kicker: "Une appli, neuf façons de grandir",
+    title: "Tout tourne autour de vous.",
+    prev: "Fonctionnalité précédente",
+    next: "Fonctionnalité suivante",
+    items: [
+      { title: "Réseau social", tag: "Le cœur de RISE", body: "Publiez, aimez, commentez et partagez. Votre fil vous fait découvrir de nouvelles personnes et idées, pas seulement les comptes les plus bruyants.", chips: ["Publier", "Aimer", "Commenter", "Partager"] },
+      { title: "Messagerie", tag: "Privée et pro", body: "Transformez une réaction en vraie conversation. Découvrez un créateur, réagissez à son travail, puis écrivez-lui directement.", chips: ["Discussions privées", "Partage de médias", "Messagerie pro"] },
+      { title: "Clans", tag: "Privés ou publics", body: "Des communautés autour d'un intérêt, d'un domaine ou d'un objectif commun : entrepreneurs, étudiants, artistes, porteurs de projets similaires.", chips: ["Créer", "Rejoindre", "Échanger"] },
+      { title: "Pages", tag: "Pour votre activité", body: "Donnez à votre activité, organisation, projet ou marque sa propre page, séparée de votre profil personnel.", chips: ["Marques", "Projets", "Organisations"] },
+      { title: "Reels", tag: "Vidéo courte", body: "Découvrez et partagez des vidéos courtes. Les créateurs montrent leur travail en quelques secondes, et tout le monde a une raison de rester un peu plus.", chips: ["Regarder", "Créer", "Se faire découvrir"] },
+      { title: "Rencontres par passions", tag: "Se rencontrer par centres d'intérêt", body: "Répondez à un quiz sur vos passions et préférences et rencontrez des personnes qui les partagent, selon vos points communs plutôt que la popularité.", chips: ["Quiz passions", "Intérêts communs"] },
+      { title: "Rise Coins", tag: "Récompenses et progression", body: "Une monnaie interne gagnée en participant, à utiliser pour des boosts, des fonctionnalités premium, des achats in-app et des privilèges.", chips: ["Boosts", "Premium", "Privilèges"] },
+      { title: "RISE Professionnel", tag: "Pour entrepreneurs et freelances", body: "Publiez votre projet ou startup, présentez ses besoins, trouvez des collaborateurs, montrez vos compétences et cherchez des financements.", chips: ["Projets", "Collaborateurs", "Financement"] },
+      { title: "Boutique et certification", tag: "Vendre en confiance", body: "Présentez et vendez vos produits à la communauté. La certification renforce la confiance envers les vendeurs et leurs produits.", chips: ["Publier des produits", "Vendeurs certifiés"] },
+    ],
+  },
+  mock: {
+    forYou: "Pour vous",
+    chat: ["J’adore ton reel sur le logo du marché !", "Merci ! Je prépare le suivant", "On crée une marque pour ma boutique ensemble ?", "Oui, parlons-en"],
+    clans: ["Fondateurs de Lagos", "Afrobeats Makers", "Designers UI", "Cercle Agritech", "Codeurs du campus"],
+    public: "Public",
+    private: "Privé",
+    reelAuthor: "Seyi · créateur",
+    reelCaption: "Mon éclairage pour mon premier reel",
+    matches: "Vos affinités",
+    matchTopics: ["Musique, design", "Startups, code", "Mode, art"],
+    wallet: "Portefeuille",
+    balance: "Votre solde",
+    perks: ["Booster un post", "Clan premium", "Thème de profil"],
+    projects: "Projets",
+    projectStage: "Agritech · amorçage",
+    projectNeeds: ["Dév backend", "Designer"],
+    shop: "Boutique",
+    products: ["Paniers", "Plantain", "Tissu", "Bijoux"],
+  },
+  journey: {
+    title: "D'un premier like à une vraie opportunité.",
+    lede: "Chaque fonctionnalité de RISE vous fait avancer d’un pas sur le même chemin.",
+    steps: [
+      { title: "Découvrir", body: "Trouvez des personnes, des idées et des talents dans votre fil." },
+      { title: "Interagir", body: "Aimez, commentez et partagez ce qui vous inspire." },
+      { title: "Communiquer", body: "Poursuivez en message privé." },
+      { title: "Se connecter", body: "Rejoignez les Clans qui vous ressemblent." },
+      { title: "Collaborer", body: "Montez des projets avec RISE Professionnel." },
+      { title: "Opportunités", body: "Vendez, trouvez des financements et des missions, grandissez." },
+    ],
+  },
+  community: {
+    title: "Pensée pour une génération qui crée.",
+    lede: "Artistes, développeurs, étudiants, vendeurs, rêveurs. La jeunesse africaine partage, construit et échange déjà en ligne chaque jour. RISE lui donne une maison commune.",
+    note: "Photos Pexels, à titre d'illustration.",
+    alts: [
+      "Trois jeunes amis regardant leur téléphone dans un parc",
+      "Jeune homme avec un casque dans un studio",
+      "Jeune femme souriante en pagne coloré",
+      "Jeune créateur filmant avec un anneau lumineux",
+      "Jeune homme souriant",
+      "Trois jeunes étudiants ensemble",
+      "Jeune femme en robe colorée posant sur une chaise",
+      "Artisane à son étal au marché",
+    ],
+  },
+  audience: {
+    title: "Pensée pour celles et ceux qui construisent demain.",
+    lede: "Que vous vous exprimiez par la musique, le code, une boutique ou une grande idée, il y a une place pour vous.",
+    items: [
+      { title: "Créateurs et talents", body: "Partagez des reels, développez votre audience sur tout le continent et faites-vous découvrir.", tags: ["Musique", "Art", "Design"], alt: "Jeune femme filmant une vidéo chez elle" },
+      { title: "Entrepreneurs et startups", body: "Publiez votre projet, trouvez cofondateurs et collaborateurs, cherchez des financements.", tags: ["Startups", "Freelance", "Financement"], alt: "Jeune homme en costume travaillant sur un ordinateur" },
+      { title: "Connecteurs du quotidien", body: "Rencontrez des personnes qui partagent vos passions et rejoignez des Clans où vous vous sentez chez vous.", tags: ["Culture", "Amis", "Clans"], alt: "Deux amis souriant devant un téléphone" },
+      { title: "Vendeurs et petits commerces", body: "Ouvrez votre boutique, obtenez une certification et touchez une communauté qui achète.", tags: ["Boutique", "Pages", "Confiance"], alt: "Jeune commerçant à son étal au marché" },
+    ],
+  },
+  guide: {
+    title: "Sept étapes vers votre première opportunité.",
+    lede: "Créez un compte en une minute. Le reste se découvre en l'utilisant.",
+    steps: [
+      { title: "Créer son compte", body: "Configurez votre profil pour que les autres apprennent à vous connaître." },
+      { title: "Découvrir le contenu", body: "Parcourez le fil, aimez, commentez et partagez." },
+      { title: "Se connecter", body: "Consultez un profil qui vous intéresse et lancez la conversation." },
+      { title: "Rejoindre des communautés", body: "Trouvez les Clans qui correspondent à vos centres d'intérêt et participez aux discussions." },
+      { title: "Découvrir des opportunités", body: "Explorez projets, startups et compétences dans RISE Professionnel." },
+      { title: "Acheter ou vendre", body: "Découvrez des produits ou publiez les vôtres sur la marketplace." },
+      { title: "Explorer", body: "Regardez des Reels, jouez à des jeux et rencontrez des personnes grâce à vos passions." },
+    ],
+  },
+  mission: {
+    quote:
+      "Avec RISE, nous allons réinventer le réseau chez nous. Chaque connexion n'est pas juste un contact mais une opportunité de grandir. Chaque interaction, chaque partage vous fait évoluer, et fait évoluer toute la communauté.",
+    author: "Loïc Darl, RISE",
+    missionTitle: "Notre mission",
+    missionBody: "Réunir amis, communautés, projets, commerce et opportunités dans un même espace, pour qu'aucun bâtisseur africain n'ait à jongler entre cinq outils pour grandir.",
+    ambitionTitle: "Notre ambition",
+    ambitionBody: "Construire progressivement un écosystème numérique adapté aux besoins des utilisateurs africains, tout en restant ouvert au reste du monde.",
+  },
+  cta: {
+    title: "Grandissez avec votre communauté.",
+    lede: "Gratuit, sur iPhone et Android. Ouvrez-la dans votre navigateur et ajoutez-la à votre écran d'accueil.",
+    alt: "Deux jeunes amis riant devant un téléphone",
+  },
+  footer: {
+    description: "La plateforme sociale et professionnelle qui rapproche les personnes, talents, créateurs et entrepreneurs africains.",
+    explore: "Explorer",
+    contact: "Contact",
+    privacy: "Politique de confidentialité",
+    terms: "Conditions d'utilisation",
+    credits: "Photos Pexels.",
+  },
+};
+
+export default fr;

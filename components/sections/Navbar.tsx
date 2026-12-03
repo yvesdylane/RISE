@@ -1,38 +1,36 @@
-import { Logo } from "@/components/visual/Logo";
+import type { Dictionary, Locale } from "@/lib/i18n";
+import { GetRiseLink } from "@/components/ui/GetRiseLink";
+import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { Button } from "@/components/ui/Button";
-import { navLinks, siteName } from "@/lib/site-content";
+import { Logo } from "@/components/ui/Logo";
 
-export function Navbar() {
+export const sectionIds = {
+  problem: "problem",
+  features: "features",
+  journey: "journey",
+  community: "community",
+  audience: "who",
+  guide: "guide",
+  mission: "mission",
+} as const;
+
+export function Navbar({ t, locale }: { t: Dictionary; locale: Locale }) {
+  const links = Object.entries(sectionIds) as [keyof typeof sectionIds, string][];
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/85 dark:bg-inverse-surface/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(15,23,42,0.04)]">
-      <nav
-        aria-label="Main navigation"
-        className="h-20 w-full max-w-[1280px] mx-auto px-margin-mobile lg:px-margin flex items-center justify-between gap-space-md"
-      >
-        <a href="#hero" aria-label={`${siteName} home`} className="shrink-0">
-          <Logo className="h-9 w-auto" />
-        </a>
-
-        <div className="hidden xl:flex items-center gap-space-lg">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary-container transition-colors"
-            >
-              {link.label}
+    <nav className="nav" aria-label={t.nav.label}>
+      <div className="nav-in">
+        <Logo />
+        <div className="links">
+          {links.map(([key, id]) => (
+            <a key={id} href={`#${id}`}>
+              {t.nav.links[key]}
             </a>
           ))}
         </div>
-
-        <div className="flex items-center gap-space-sm shrink-0">
-          <ThemeToggle />
-          <Button href="#get-started" variant="primary" size="sm" className="hidden sm:inline-flex">
-            Get Started
-          </Button>
-        </div>
-      </nav>
-    </header>
+        <LanguageSwitch locale={locale} label={t.nav.language} />
+        <ThemeToggle toNight={t.nav.toNight} toLight={t.nav.toLight} />
+        <GetRiseLink label={t.getRise} className="btn sun navget" />
+      </div>
+    </nav>
   );
 }
