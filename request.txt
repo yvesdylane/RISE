@@ -12,9 +12,15 @@ Static marketing site in English and French. No API endpoints exist.
    - Landing page, pre-rendered at build time. `<html lang>` matches the route.
    - Sections (anchors): `#top`, `#problem`, `#features`, `#journey`, `#community`, `#who`, `#guide`, `#mission`, `#download`.
 
+3. **`/robots.txt`**, **`/sitemap.xml`**, **`/llms.txt`**
+   - Crawler rules (all allowed, AI crawlers included), sitemap of `/en` and `/fr`, plain summary for AI assistants.
+
+4. **`/en/opengraph-image`**, **`/fr/opengraph-image`**
+   - 1200x630 social card per language. Icons: `/favicon.ico`, `/icon.png`, `/apple-icon.png`.
+
 ## Client-side behaviours
 
 - Language switch (EN | FR): sets cookie `rise-lang` (1 year) and moves to the other locale, keeping the anchor.
 - Night mode toggle: sets `<html data-theme="dark|light">`, persisted in `localStorage` key `rise-theme`; first visit follows the system setting.
-- "Get RISE": a link to the separate RISE web app (`NEXT_PUBLIC_RISE_APP_URL`); falls back to `#download` when unset.
+- "Get RISE": links to https://rise-social-nexus.vercel.app/install (overridable with `NEXT_PUBLIC_RISE_APP_URL`).
 - Feature wheel: scroll-driven; the arrow buttons, the wheel items and the arrow keys scroll the page to a feature.

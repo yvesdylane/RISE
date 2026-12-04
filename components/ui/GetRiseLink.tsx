@@ -1,9 +1,9 @@
-import { APP_FALLBACK_HREF, appUrl } from "@/lib/site";
+import { appLinks } from "@/lib/site";
 
-/** "Get RISE" call to action: opens the RISE web app, where people sign up and install it. */
-export function GetRiseLink({ label, className = "btn dark", href = appUrl }: { label: string; className?: string; href?: string | null }) {
+/** "Get RISE" call to action: opens the install page of the RISE web app (PWA). */
+export function GetRiseLink({ label, className = "btn dark", href = appLinks.install }: { label: string; className?: string; href?: string }) {
   return (
-    <a className={className} href={href ?? APP_FALLBACK_HREF}>
+    <a className={className} href={href}>
       {label}
     </a>
   );

@@ -116,6 +116,26 @@ export function PhoneScreen({ feature, m }: { feature: FeatureKey; m: Mock }) {
           ))}
         </>
       );
+    case "games":
+      return (
+        <>
+          <div className="t">{m.challenge}</div>
+          {(
+            [
+              ["Kwame", 2480],
+              ["Amara", 2315],
+              ["Nia", 1990],
+              ["Tunde", 1720],
+            ] as const
+          ).map(([name, score], n) => (
+            <div key={name} className={n === 0 ? "b row lead" : "b row"}>
+              <b className="rank">{n + 1}</b>
+              <b className="grow">{name}</b>
+              <span>{score.toLocaleString("en").replace(",", " ")}</span>
+            </div>
+          ))}
+        </>
+      );
     case "coin":
       return (
         <>

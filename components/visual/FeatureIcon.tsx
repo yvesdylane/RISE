@@ -1,4 +1,4 @@
-export const featureKeys = ["feed", "chat", "clan", "page", "reel", "match", "coin", "pro", "shop"] as const;
+export const featureKeys = ["feed", "chat", "clan", "page", "reel", "match", "games", "coin", "pro", "shop"] as const;
 export type FeatureKey = (typeof featureKeys)[number];
 
 const paths: Record<FeatureKey, React.ReactNode> = {
@@ -29,6 +29,12 @@ const paths: Record<FeatureKey, React.ReactNode> = {
     </>
   ),
   match: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
+  games: (
+    <>
+      <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+      <path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8 20h8M9 17h6" />
+    </>
+  ),
   coin: (
     <>
       <circle cx="12" cy="12" r="8" />

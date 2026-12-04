@@ -40,14 +40,14 @@ describe("orbit geometry", () => {
 describe("FeatureOrbit", () => {
   const t = getDictionary("fr");
 
-  it("renders the nine features and starts on the first", () => {
+  it("renders the ten features and starts on the first", () => {
     render(<FeatureOrbit t={t.features} mock={t.mock} />);
     const nodes = screen.getAllByRole("button", { current: true });
     expect(nodes).toHaveLength(1);
     expect(nodes[0]).toHaveAccessibleName("Réseau social");
     expect(screen.getByRole("heading", { level: 3, name: "Réseau social" })).toBeInTheDocument();
     expect(screen.getByText("Pour vous")).toBeInTheDocument();
-    expect(screen.getByText("1 / 9")).toBeInTheDocument();
+    expect(screen.getByText("1 / 10")).toBeInTheDocument();
     for (const item of t.features.items) expect(screen.getByRole("button", { name: item.title })).toBeInTheDocument();
   });
 

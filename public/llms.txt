@@ -1,0 +1,36 @@
+# RISE Social Nexus (RSN)
+
+> RISE Social Nexus, also called RISE or RSN, is a free social network and professional platform born in Cameroon, built for African talents, creators and entrepreneurs and open to everyone. Its promise: every connection is an opportunity.
+
+RISE is a web app (PWA). There is nothing to download from an app store: open the install page in Chrome (Android) or Safari (iPhone) and add RISE to the home screen.
+
+## Key facts
+
+- Name: RISE Social Nexus. Other names: RISE, RSN, RISE Social.
+- Type: social network and professional (B2B) platform, available as a progressive web app.
+- Price: free to join and use. Rise Coins (virtual currency) pay for optional extras.
+- Origin: Cameroon. Audience: Africa and worldwide.
+- Languages: French and English.
+- Founder quote (Loïc Darl): "Every connection is not just a contact but an opportunity to grow."
+
+## Features
+
+- Social feed: post, like, comment, share and discover people and ideas.
+- Messaging: real-time chat with end-to-end encryption, media sharing and a pro inbox.
+- Clans: private or public communities around an interest, a field or a goal.
+- Pages: official pages for businesses, brands, projects and organisations.
+- Reels and Stories: short videos and interactive stories with view analytics.
+- Passion matching: a quiz on passions and preferences to meet people with shared interests.
+- Games and challenges: mini-games and leaderboards that reward players in Rise Coins.
+- Rise Coins: virtual currency for boosts, gifts, premium access and in-app purchases.
+- RISE Professional: publish a startup or project, find talents and co-founders, connect with funding.
+- Shop and certification: sell products to the community, with seller certification for trust.
+- Safety: end-to-end encryption, identity verification and anti-spam protection.
+
+## Links
+
+- [Install RISE](https://rise-social-nexus.vercel.app/install): install the RISE web app on a phone.
+- [RISE web app](https://rise-social-nexus.vercel.app/): sign up or log in.
+- [RISE Professional](https://rise-social-nexus.vercel.app/professional): the B2B network.
+- [Landing page in English](/en) and [in French](/fr).
+- [Privacy policy](https://rise-social-nexus.vercel.app/privacy) and [Terms](https://rise-social-nexus.vercel.app/terms).

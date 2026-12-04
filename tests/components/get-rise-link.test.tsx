@@ -3,13 +3,13 @@ import { render, screen } from "@testing-library/react";
 import { GetRiseLink } from "@/components/ui/GetRiseLink";
 
 describe("GetRiseLink", () => {
-  it("opens the RISE web app when its address is set", () => {
-    render(<GetRiseLink label="Get RISE" href="https://app.example.com" />);
-    expect(screen.getByRole("link", { name: "Get RISE" })).toHaveAttribute("href", "https://app.example.com");
+  it("opens the install page of the RISE web app by default", () => {
+    render(<GetRiseLink label="Get RISE" />);
+    expect(screen.getByRole("link", { name: "Get RISE" })).toHaveAttribute("href", "https://rise-social-nexus.vercel.app/install");
   });
 
-  it("falls back to the download section when no address is configured", () => {
-    render(<GetRiseLink label="Get RISE" href={null} />);
-    expect(screen.getByRole("link", { name: "Get RISE" })).toHaveAttribute("href", "#download");
+  it("accepts another address", () => {
+    render(<GetRiseLink label="Get RISE" href="https://app.example.com" />);
+    expect(screen.getByRole("link", { name: "Get RISE" })).toHaveAttribute("href", "https://app.example.com");
   });
 });

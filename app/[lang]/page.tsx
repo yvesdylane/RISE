@@ -11,6 +11,8 @@ import { Guide } from "@/components/sections/Guide";
 import { Mission } from "@/components/sections/Mission";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
+import { Faq } from "@/components/sections/Faq";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -28,10 +30,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Community t={t.community} />
         <Audience t={t.audience} />
         <Guide t={t.guide} getRise={t.getRise} />
+        <Faq t={t.faq} />
         <Mission t={t.mission} />
         <FinalCta t={t.cta} getRise={t.getRise} />
       </main>
       <Footer t={t} />
+      <JsonLd t={t} locale={lang} />
     </>
   );
 }

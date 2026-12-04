@@ -3,9 +3,16 @@ import type { Dictionary } from "./en";
 /** French copy. Must keep exactly the same shape as `en.ts`. */
 const fr: Dictionary = {
   meta: {
-    title: "RISE Social Nexus : chaque connexion est une opportunité",
+    title: "RISE Social Nexus (RSN) : le réseau social et professionnel africain",
     description:
-      "RISE réunit les personnes, talents, créateurs et entrepreneurs africains dans un même espace : fil d'actualité, messagerie, Clans, reels, marketplace et réseau professionnel.",
+      "RISE est un réseau social gratuit né au Cameroun : fil d'actualité, messagerie chiffrée, Clans, reels, jeux, Rise Coins, marketplace et réseau B2B pour les startups.",
+    ogAlt: "RISE Social Nexus, le réseau social où chaque connexion est une opportunité",
+    keywords: [
+      "RISE", "RISE Social", "RISE Social Nexus", "RSN", "réseau social", "plateforme sociale", "application de réseau social",
+      "réseau social camerounais", "réseau social Cameroun", "plateforme sociale Cameroun", "réseau social africain",
+      "réseau professionnel", "réseau B2B", "Rise Coins", "Clans", "reels", "stories", "messagerie chiffrée",
+      "marketplace", "trouver un cofondateur", "financement startup Afrique", "créateurs", "application PWA",
+    ],
   },
   nav: {
     label: "Principal",
@@ -25,7 +32,7 @@ const fr: Dictionary = {
   getRise: "Installer RISE",
   hero: {
     title: "Chaque connexion est une opportunité.",
-    lede: "RISE réunit les personnes, talents, créateurs et entrepreneurs africains dans un même espace : fil d'actualité, messagerie, communautés, reels, marketplace et réseau professionnel, dans une seule application.",
+    lede: "RISE Social Nexus est un réseau social et professionnel gratuit qui rassemble les personnes, talents, créateurs et entrepreneurs africains : fil d'actualité, messagerie chiffrée, Clans, reels, jeux, marketplace et réseau B2B, dans une seule application.",
     secondary: "Découvrir l'application",
     note: "S'ouvre directement dans votre navigateur, sur tous les téléphones. Aucun store nécessaire.",
   },
@@ -40,19 +47,20 @@ const fr: Dictionary = {
     ],
   },
   features: {
-    kicker: "Une appli, neuf façons de grandir",
+    kicker: "Une appli, dix façons de grandir",
     title: "Tout tourne autour de vous.",
     prev: "Fonctionnalité précédente",
     next: "Fonctionnalité suivante",
     items: [
       { title: "Réseau social", tag: "Le cœur de RISE", body: "Publiez, aimez, commentez et partagez. Votre fil vous fait découvrir de nouvelles personnes et idées, pas seulement les comptes les plus bruyants.", chips: ["Publier", "Aimer", "Commenter", "Partager"] },
-      { title: "Messagerie", tag: "Privée et pro", body: "Transformez une réaction en vraie conversation. Découvrez un créateur, réagissez à son travail, puis écrivez-lui directement.", chips: ["Discussions privées", "Partage de médias", "Messagerie pro"] },
+      { title: "Messagerie", tag: "Privée et pro", body: "Messagerie en temps réel avec chiffrement de bout en bout. Découvrez un créateur, réagissez à son travail, puis écrivez-lui directement pour transformer un like en vraie conversation.", chips: ["Chiffrée de bout en bout", "Partage de médias", "Messagerie pro"] },
       { title: "Clans", tag: "Privés ou publics", body: "Des communautés autour d'un intérêt, d'un domaine ou d'un objectif commun : entrepreneurs, étudiants, artistes, porteurs de projets similaires.", chips: ["Créer", "Rejoindre", "Échanger"] },
       { title: "Pages", tag: "Pour votre activité", body: "Donnez à votre activité, organisation, projet ou marque sa propre page, séparée de votre profil personnel.", chips: ["Marques", "Projets", "Organisations"] },
-      { title: "Reels", tag: "Vidéo courte", body: "Découvrez et partagez des vidéos courtes. Les créateurs montrent leur travail en quelques secondes, et tout le monde a une raison de rester un peu plus.", chips: ["Regarder", "Créer", "Se faire découvrir"] },
+      { title: "Reels et stories", tag: "Vidéo courte", body: "Créez et partagez des vidéos courtes et des stories interactives, avec les statistiques de vues. Les créateurs montrent leur travail et se font découvrir.", chips: ["Reels", "Stories", "Statistiques de vues"] },
       { title: "Rencontres par passions", tag: "Se rencontrer par centres d'intérêt", body: "Répondez à un quiz sur vos passions et préférences et rencontrez des personnes qui les partagent, selon vos points communs plutôt que la popularité.", chips: ["Quiz passions", "Intérêts communs"] },
-      { title: "Rise Coins", tag: "Récompenses et progression", body: "Une monnaie interne gagnée en participant, à utiliser pour des boosts, des fonctionnalités premium, des achats in-app et des privilèges.", chips: ["Boosts", "Premium", "Privilèges"] },
-      { title: "RISE Professionnel", tag: "Pour entrepreneurs et freelances", body: "Publiez votre projet ou startup, présentez ses besoins, trouvez des collaborateurs, montrez vos compétences et cherchez des financements.", chips: ["Projets", "Collaborateurs", "Financement"] },
+      { title: "Jeux et challenges", tag: "Jouer et gagner", body: "Des mini-jeux compétitifs, des classements et des challenges récompensés en Rise Coins.", chips: ["Mini-jeux", "Classements", "Récompenses"] },
+      { title: "Rise Coins", tag: "Récompenses et progression", body: "Une monnaie virtuelle gagnée en participant, à utiliser pour des boosts, des cadeaux, l'accès premium et les achats in-app.", chips: ["Boosts", "Premium", "Privilèges"] },
+      { title: "RISE Professional", tag: "Le réseau B2B", body: "Publiez votre startup ou projet avec son état d'avancement et ses besoins, trouvez talents et cofondateurs, et accédez à des financements adaptés à votre phase.", chips: ["Projets", "Collaborateurs", "Financement"] },
       { title: "Boutique et certification", tag: "Vendre en confiance", body: "Présentez et vendez vos produits à la communauté. La certification renforce la confiance envers les vendeurs et leurs produits.", chips: ["Publier des produits", "Vendeurs certifiés"] },
     ],
   },
@@ -72,6 +80,7 @@ const fr: Dictionary = {
     projects: "Projets",
     projectStage: "Agritech · amorçage",
     projectNeeds: ["Dév backend", "Designer"],
+    challenge: "Challenge de la semaine",
     shop: "Boutique",
     products: ["Paniers", "Plantain", "Tissu", "Bijoux"],
   },
@@ -83,7 +92,7 @@ const fr: Dictionary = {
       { title: "Interagir", body: "Aimez, commentez et partagez ce qui vous inspire." },
       { title: "Communiquer", body: "Poursuivez en message privé." },
       { title: "Se connecter", body: "Rejoignez les Clans qui vous ressemblent." },
-      { title: "Collaborer", body: "Montez des projets avec RISE Professionnel." },
+      { title: "Collaborer", body: "Montez des projets avec RISE Professional." },
       { title: "Opportunités", body: "Vendez, trouvez des financements et des missions, grandissez." },
     ],
   },
@@ -120,9 +129,22 @@ const fr: Dictionary = {
       { title: "Découvrir le contenu", body: "Parcourez le fil, aimez, commentez et partagez." },
       { title: "Se connecter", body: "Consultez un profil qui vous intéresse et lancez la conversation." },
       { title: "Rejoindre des communautés", body: "Trouvez les Clans qui correspondent à vos centres d'intérêt et participez aux discussions." },
-      { title: "Découvrir des opportunités", body: "Explorez projets, startups et compétences dans RISE Professionnel." },
+      { title: "Découvrir des opportunités", body: "Explorez projets, startups et compétences dans RISE Professional." },
       { title: "Acheter ou vendre", body: "Découvrez des produits ou publiez les vôtres sur la marketplace." },
       { title: "Explorer", body: "Regardez des Reels, jouez à des jeux et rencontrez des personnes grâce à vos passions." },
+    ],
+  },
+  faq: {
+    title: "Questions sur RISE",
+    lede: "Les réponses courtes. Autre chose ? Écrivez-nous.",
+    items: [
+      { q: "Qu'est-ce que RISE Social Nexus ?", a: "RISE Social Nexus (RSN) est un réseau social et une plateforme professionnelle gratuits. Il réunit un fil d'actualité, une messagerie chiffrée de bout en bout, des communautés appelées Clans, des Pages, des Reels et des Stories, des jeux, une marketplace et RISE Professional, un espace B2B pour les startups, les talents et les financements." },
+      { q: "RISE est-il gratuit ?", a: "Oui. Créer un compte et utiliser RISE est gratuit. Les Rise Coins, la monnaie de l'application, servent seulement pour des options comme les boosts, les cadeaux et l'accès premium." },
+      { q: "Comment installer RISE sur mon téléphone ?", a: "RISE est une application web (PWA) : rien à télécharger sur un store. Ouvrez rise-social-nexus.vercel.app/install dans Chrome sur Android ou Safari sur iPhone, puis ajoutez RISE à votre écran d'accueil. L'application s'ouvre alors en plein écran, comme les autres." },
+      { q: "Où RISE est-il disponible ?", a: "RISE est né au Cameroun et s'adresse aux talents, créateurs et entrepreneurs africains, tout en restant ouvert à tous, partout dans le monde." },
+      { q: "Que sont les Rise Coins ?", a: "Les Rise Coins sont la monnaie virtuelle de RISE. Vous les gagnez en participant, par exemple aux jeux et challenges, et les utilisez pour des boosts, des cadeaux et l'accès premium." },
+      { q: "Qu'est-ce que RISE Professional ?", a: "Le volet professionnel de RISE. Publiez votre startup ou votre projet avec son avancement et ses besoins, recrutez talents et cofondateurs, et rencontrez des investisseurs adaptés à votre phase." },
+      { q: "Mes messages sont-ils privés ?", a: "La messagerie de RISE utilise le chiffrement de bout en bout, et la plateforme ajoute la vérification d'identité et une protection anti-spam." },
     ],
   },
   mission: {
@@ -145,6 +167,8 @@ const fr: Dictionary = {
     contact: "Contact",
     privacy: "Politique de confidentialité",
     terms: "Conditions d'utilisation",
+    app: "Ouvrir l'application web",
+    faq: "FAQ",
     credits: "Photos Pexels.",
   },
 };
