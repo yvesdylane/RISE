@@ -3,6 +3,7 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { buildJsonLd } from "@/components/seo/JsonLd";
 import { getDictionary } from "@/lib/i18n";
+import { resolveSiteUrl } from "@/lib/site";
 
 type Node = Record<string, unknown> & { "@type": string };
 const graph = (locale: "en" | "fr") => buildJsonLd(getDictionary(locale), locale)["@graph"] as Node[];
@@ -43,5 +44,14 @@ describe("robots and sitemap", () => {
     const entries = sitemap();
     expect(entries.map((e) => new URL(e.url).pathname)).toEqual(["/en", "/fr"]);
     expect(Object.keys(entries[0].alternates?.languages ?? {})).toEqual(["en", "fr-FR"]);
+  });
+});
+
+describe("site address", () => {
+  it("prefers the explicit setting, then the host's production address", () => {
+    expect(resolveSiteUrl({ NEXT_PUBLIC_SITE_URL: "https://rise.example", NETLIFY: "true", URL: "https://x.netlify.app" })).toBe("https://rise.example");
+    expect(resolveSiteUrl({ NETLIFY: "true", URL: "https://rise-qnbd.netlify.app" })).toBe("https://rise-qnbd.netlify.app");
+    expect(resolveSiteUrl({ VERCEL_PROJECT_PRODUCTION_URL: "rise.vercel.app" })).toBe("https://rise.vercel.app");
+    expect(resolveSiteUrl({})).toBe("http://localhost:3000");
   });
 });

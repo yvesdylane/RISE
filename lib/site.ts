@@ -13,12 +13,18 @@ export const appLinks = {
 
 /**
  * Public address of this landing site, used for canonical URLs, the sitemap and social cards.
- * Set NEXT_PUBLIC_SITE_URL in production; on Vercel the production domain is used automatically.
+ * NEXT_PUBLIC_SITE_URL wins; otherwise the host's production address is used
+ * (Netlify sets URL, Vercel sets VERCEL_PROJECT_PRODUCTION_URL).
  */
-export const siteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
-);
+function resolveSiteUrl(env: Record<string, string | undefined> = process.env): string {
+  if (env.NEXT_PUBLIC_SITE_URL?.trim()) return env.NEXT_PUBLIC_SITE_URL.trim();
+  if (env.NETLIFY === "true" && env.URL) return env.URL;
+  if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+export { resolveSiteUrl };
+
+export const siteUrl = new URL(resolveSiteUrl());
 
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();
 

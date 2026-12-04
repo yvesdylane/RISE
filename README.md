@@ -48,7 +48,7 @@ https://rise-social-nexus.vercel.app/install, and the footer links to its privac
 - `robots.txt` allows all crawlers, including AI assistants (GPTBot, ClaudeBot, PerplexityBot...).
 - `sitemap.xml` lists `/en` and `/fr`; `llms.txt` is a plain summary for AI assistants.
 - Set `NEXT_PUBLIC_SITE_URL` to the public domain so these use absolute URLs
-  (on Vercel the production domain is used automatically).
+  (on Netlify and Vercel the production address is used automatically).
 
 ## Adding or changing text
 
