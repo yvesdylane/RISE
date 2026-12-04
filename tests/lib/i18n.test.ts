@@ -29,8 +29,8 @@ describe("dictionaries", () => {
     expect(en.hero.title).toBe("Every connection is an opportunity.");
   });
 
-  it("cover nine features, and match the photo lists", () => {
-    expect(en.features.items).toHaveLength(9);
+  it("cover ten features, and match the photo lists", () => {
+    expect(en.features.items).toHaveLength(10);
     expect(en.community.alts).toHaveLength(mosaic.length);
     expect(en.audience.items).toHaveLength(audiencePhotos.length);
   });

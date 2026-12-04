@@ -5,9 +5,16 @@
  */
 const en = {
   meta: {
-    title: "RISE Social Nexus: every connection is an opportunity",
+    title: "RISE Social Nexus (RSN): the social network and professional platform for Africa",
     description:
-      "RISE brings Africa's people, talents, creators and entrepreneurs into one space: social feed, messaging, Clans, reels, marketplace and a professional network.",
+      "RISE is a free social network born in Cameroon: social feed, encrypted messaging, Clans, reels, games, Rise Coins, a marketplace and a B2B network for startups.",
+    ogAlt: "RISE Social Nexus, the social network where every connection is an opportunity",
+    keywords: [
+      "RISE", "RISE Social", "RISE Social Nexus", "RSN", "social network", "social platform", "social media app",
+      "Cameroon social network", "Cameroon social platform", "African social network", "social network Africa",
+      "professional network", "B2B network", "Rise Coins", "Clans", "reels", "stories", "encrypted messaging",
+      "marketplace", "find a co-founder", "startup funding Africa", "creators", "PWA social app",
+    ],
   },
   nav: {
     label: "Main",
@@ -27,7 +34,7 @@ const en = {
   getRise: "Get RISE",
   hero: {
     title: "Every connection is an opportunity.",
-    lede: "RISE brings Africa's people, talents, creators and entrepreneurs into one space: a social feed, messaging, communities, reels, a marketplace and a professional network, in a single app.",
+    lede: "RISE Social Nexus is a free social network and professional platform that brings Africa's people, talents, creators and entrepreneurs together: social feed, encrypted messaging, Clans, reels, games, a marketplace and a B2B network, in one app.",
     secondary: "See what's inside",
     note: "Opens straight in your browser, on any phone. No store needed.",
   },
@@ -42,19 +49,20 @@ const en = {
     ],
   },
   features: {
-    kicker: "One app, nine ways to grow",
+    kicker: "One app, ten ways to grow",
     title: "Everything turns around you.",
     prev: "Previous feature",
     next: "Next feature",
     items: [
       { title: "Social feed", tag: "The heart of RISE", body: "Post, like, comment and share. Your feed surfaces new people and ideas, not just the loudest accounts.", chips: ["Post", "Like", "Comment", "Share"] },
-      { title: "Messaging", tag: "Private and pro", body: "Turn a reaction into a real conversation. Discover a creator, react to their work, then message them directly.", chips: ["Private chats", "Media sharing", "Pro inbox"] },
+      { title: "Messaging", tag: "Private and pro", body: "Real-time chat with end-to-end encryption. Discover a creator, react to their work, then message them directly to turn a like into a real conversation.", chips: ["End-to-end encrypted", "Media sharing", "Pro inbox"] },
       { title: "Clans", tag: "Private or public", body: "Communities built around an interest, a field or a shared goal: founders, students, artists, people working on similar projects.", chips: ["Create", "Join", "Discuss"] },
       { title: "Pages", tag: "For your activity", body: "Give your business, organisation, project or brand its own page, separate from your personal profile.", chips: ["Brands", "Projects", "Organisations"] },
-      { title: "Reels", tag: "Short video", body: "Discover and share short videos. Creators show their work fast; everyone else gets a reason to stay a little longer.", chips: ["Watch", "Create", "Get discovered"] },
+      { title: "Reels and stories", tag: "Short video", body: "Create and share short videos and interactive stories, with view analytics. Creators show their work fast and get discovered.", chips: ["Reels", "Stories", "View analytics"] },
       { title: "Passion matching", tag: "Meet by interest", body: "Take a quick quiz on your passions and preferences and meet people who share them, based on common ground rather than popularity.", chips: ["Passion quiz", "Shared interests"] },
-      { title: "Rise Coins", tag: "Rewards and progress", body: "An in-app currency you earn as you take part, then spend on boosts, premium features, in-app purchases and perks.", chips: ["Boosts", "Premium", "Perks"] },
-      { title: "RISE Professionnel", tag: "For founders and freelancers", body: "Publish your project or startup, list what it needs, find collaborators, show your skills and look for funding.", chips: ["Projects", "Collaborators", "Funding"] },
+      { title: "Games and challenges", tag: "Play and earn", body: "Competitive mini-games, leaderboards and challenges that reward you in Rise Coins.", chips: ["Mini-games", "Leaderboards", "Rewards"] },
+      { title: "Rise Coins", tag: "Rewards and progress", body: "A virtual currency you earn as you take part, then spend on boosts, gifts, premium access and in-app purchases.", chips: ["Boosts", "Premium", "Perks"] },
+      { title: "RISE Professional", tag: "The B2B network", body: "Publish your startup or project with its progress and needs, find talents and co-founders, and connect with funding suited to your stage.", chips: ["Projects", "Collaborators", "Funding"] },
       { title: "Shop and certification", tag: "Sell with trust", body: "Present and sell your products to the community. Certification helps buyers trust sellers and what they sell.", chips: ["List products", "Certified sellers"] },
     ],
   },
@@ -75,6 +83,7 @@ const en = {
     projects: "Projects",
     projectStage: "Agritech · seed stage",
     projectNeeds: ["Backend dev", "Designer"],
+    challenge: "Weekly challenge",
     shop: "Shop",
     products: ["Baskets", "Plantain", "Fabric", "Jewellery"],
   },
@@ -86,7 +95,7 @@ const en = {
       { title: "Interact", body: "Like, comment and share what moves you." },
       { title: "Communicate", body: "Take it to messages." },
       { title: "Connect", body: "Join the Clans that fit you." },
-      { title: "Collaborate", body: "Team up on projects in RISE Professionnel." },
+      { title: "Collaborate", body: "Team up on projects in RISE Professional." },
       { title: "Opportunities", body: "Sell, get funded, get hired, grow." },
     ],
   },
@@ -123,9 +132,22 @@ const en = {
       { title: "Discover content", body: "Browse the feed, like, comment and share." },
       { title: "Connect", body: "Open a profile that interests you and start a conversation." },
       { title: "Join communities", body: "Find Clans that match your interests and join the discussion." },
-      { title: "Find opportunities", body: "Explore projects, startups and skills in RISE Professionnel." },
+      { title: "Find opportunities", body: "Explore projects, startups and skills in RISE Professional." },
       { title: "Buy or sell", body: "Discover products or publish your own on the marketplace." },
       { title: "Explore", body: "Watch Reels, play games and meet people through your passions." },
+    ],
+  },
+  faq: {
+    title: "Questions about RISE",
+    lede: "The short answers. Anything else? Write to us.",
+    items: [
+      { q: "What is RISE Social Nexus?", a: "RISE Social Nexus (RSN) is a free social network and professional platform. It brings together a social feed, end-to-end encrypted messaging, communities called Clans, Pages, Reels and Stories, games, a marketplace and RISE Professional, a B2B space for startups, talents and funding." },
+      { q: "Is RISE free?", a: "Yes. Creating an account and using RISE is free. Rise Coins, the in-app currency, are only needed for optional extras such as boosts, gifts and premium access." },
+      { q: "How do I install RISE on my phone?", a: "RISE is a web app (PWA), so there is nothing to download from a store. Open rise-social-nexus.vercel.app/install in Chrome on Android or Safari on iPhone and add RISE to your home screen. It then opens full screen, like any other app." },
+      { q: "Where is RISE available?", a: "RISE was born in Cameroon and is built for African talents, creators and entrepreneurs, while staying open to everyone around the world." },
+      { q: "What are Rise Coins?", a: "Rise Coins are the RISE virtual currency. You earn them by taking part, for example in games and challenges, and spend them on boosts, gifts and premium access." },
+      { q: "What is RISE Professional?", a: "The professional side of RISE. Publish your startup or project with its progress and needs, recruit talents and co-founders, and connect with investors suited to your stage." },
+      { q: "Are my messages private?", a: "Messaging on RISE uses end-to-end encryption, and the platform adds identity verification and anti-spam protection." },
     ],
   },
   mission: {
@@ -148,6 +170,8 @@ const en = {
     contact: "Contact",
     privacy: "Privacy policy",
     terms: "Terms of service",
+    app: "Open the web app",
+    faq: "FAQ",
     credits: "Photos from Pexels.",
   },
 };

@@ -19,28 +19,36 @@ npx playwright test  # E2E (requires: npm run build, npx playwright install fire
 ## Structure
 
 - `proxy.ts` - sends `/` to `/en` or `/fr` (saved choice, then browser language)
-- `app/[lang]/` - root layout (fonts, theme script, metadata) and the page
+- `app/[lang]/` - root layout (fonts, theme script, SEO metadata), the page and its social card (`opengraph-image.tsx`)
+- `app/robots.ts`, `app/sitemap.ts`, `public/llms.txt` - files for search engines and AI assistants
+- `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`, `public/logo.png` - made from `public/images/logo.jpg`
 - `app/globals.css` - all styles and design tokens
-- `components/sections/` - one file per section (Navbar, Hero, Problem, FeatureOrbit, Journey, Community, Audience, Guide, Mission, FinalCta, Footer)
+- `components/sections/` - one file per section (Navbar, Hero, Problem, FeatureOrbit, Journey, Community, Audience, Guide, Faq, Mission, FinalCta, Footer)
 - `components/ui/` - Logo, LanguageSwitch, ThemeToggle, GetRiseLink
+- `components/seo/JsonLd.tsx` - schema.org structured data (organisation, web app, FAQ)
 - `components/visual/` - hero sun art, feature icons, phone mock-up screens
 - `lib/i18n/` - `en.ts` (defines the shape) and `fr.ts`; all page copy lives here
 - `lib/media.ts` - photo lists
-- `lib/site.ts` - address of the RISE web app
+- `lib/site.ts` - brand details, web app links and this site's public address
 - `public/images/` - photos (free Pexels photos, illustrative)
 - `tests/`, `e2e/` - Vitest and Playwright suites
 
 ## "Get RISE" and the web app
 
-The RISE app is a separate web app; every "Get RISE" button links to it, and the app
-handles sign-up and its own install prompt. Set its address at build time:
+The RISE app is a separate web app (PWA). Every "Get RISE" button opens its install page,
+https://rise-social-nexus.vercel.app/install, and the footer links to its privacy and terms pages.
+`NEXT_PUBLIC_RISE_APP_URL` can override the install link (see `.env.example`).
 
-```bash
-cp .env.example .env.local
-# then edit: NEXT_PUBLIC_RISE_APP_URL=https://...
-```
+## SEO and AI search
 
-Until it is set, the buttons scroll to the download section.
+- Per-language title, description and keywords live in `lib/i18n/*.ts` under `meta`.
+- Canonical and `hreflang` links (en, fr-FR, x-default), Open Graph and Twitter cards.
+- schema.org JSON-LD: Organization, WebSite, WebPage, WebApplication and FAQPage
+  (the FAQ section on the page is the same content).
+- `robots.txt` allows all crawlers, including AI assistants (GPTBot, ClaudeBot, PerplexityBot...).
+- `sitemap.xml` lists `/en` and `/fr`; `llms.txt` is a plain summary for AI assistants.
+- Set `NEXT_PUBLIC_SITE_URL` to the public domain so these use absolute URLs
+  (on Netlify and Vercel the production address is used automatically).
 
 ## Adding or changing text
 
@@ -63,6 +71,6 @@ against the English one, and `tests/lib/i18n.test.ts` fails if the two drift apa
 
 ## Still to do
 
-- Set `NEXT_PUBLIC_RISE_APP_URL` once the web app's address is decided.
-- Point "Privacy policy" and "Terms of service" at real pages.
+- Replace `public/images/logo.jpg` with a larger (512 px+) or SVG logo, then regenerate the icons.
+- Register the site in Google Search Console and Bing Webmaster Tools, and submit the sitemap.
 - Swap stock photos for photos of the real RISE community when available.

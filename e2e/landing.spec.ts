@@ -30,7 +30,7 @@ test.describe("RISE landing page", () => {
     for (const id of ["problem", "features", "journey", "community", "who", "guide", "mission", "download"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
-    await expect(page.locator(".node")).toHaveCount(9);
+    await expect(page.locator(".node")).toHaveCount(10);
   });
 
   test("scrolling turns the feature wheel", async ({ page }) => {
@@ -42,15 +42,15 @@ test.describe("RISE landing page", () => {
         window.scrollTo({ top: s.offsetTop + (s.offsetHeight - innerHeight) * f + 1, behavior: "instant" });
       }, fraction);
 
-    await scrollWheelTo(0.5);
-    await expect(page.locator(".panel h3")).toHaveText("Reels");
+    await scrollWheelTo(4 / 9);
+    await expect(page.locator(".panel h3")).toHaveText("Reels and stories");
     await scrollWheelTo(1);
     await expect(page.locator(".panel h3")).toHaveText("Shop and certification");
-    await expect(page.getByText("9 / 9")).toBeVisible();
+    await expect(page.getByText("10 / 10")).toBeVisible();
 
     // The arrow button turns the wheel back one step.
     await page.getByRole("button", { name: "Previous feature" }).click();
-    await expect(page.locator(".panel h3")).toHaveText("RISE Professionnel");
+    await expect(page.locator(".panel h3")).toHaveText("RISE Professional");
   });
 
   test("night mode persists across reloads", async ({ page }) => {
@@ -63,9 +63,18 @@ test.describe("RISE landing page", () => {
     await expect(html).toHaveAttribute("data-theme", "dark");
   });
 
-  test("Get RISE links to the web app, or to the download section when it is not configured", async ({ page }) => {
+  test("Get RISE opens the install page of the web app", async ({ page }) => {
     await page.goto("/en");
-    const href = await page.locator("#top").getByRole("link", { name: "Get RISE" }).getAttribute("href");
-    expect(href === "#download" || /^https?:\/\//.test(href ?? "")).toBe(true);
+    await expect(page.locator("#top").getByRole("link", { name: "Get RISE" })).toHaveAttribute("href", "https://rise-social-nexus.vercel.app/install");
+  });
+
+  test("is ready for search engines and AI assistants", async ({ page, request }) => {
+    await page.goto("/fr");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/fr$/);
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+    const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}");
+    expect(ld["@graph"].map((n: { "@type": string }) => n["@type"])).toContain("FAQPage");
+    for (const path of ["/robots.txt", "/sitemap.xml", "/llms.txt"]) expect((await request.get(path)).status()).toBe(200);
   });
 });

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { DM_Sans, Unbounded } from "next/font/google";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { appLinks, brand, siteUrl } from "@/lib/site";
 import "../globals.css";
 
 const display = Unbounded({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-display", display: "swap" });
@@ -16,10 +17,31 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   if (!isLocale(lang)) return {};
   const t = getDictionary(lang);
   return {
+    metadataBase: siteUrl,
     title: t.meta.title,
     description: t.meta.description,
-    applicationName: "RISE",
-    alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
+    keywords: t.meta.keywords,
+    applicationName: brand.name,
+    authors: [{ name: brand.name, url: appLinks.home }],
+    creator: brand.name,
+    publisher: brand.name,
+    category: "social networking",
+    alternates: {
+      canonical: `/${lang}`,
+      languages: { en: "/en", "fr-FR": "/fr", "x-default": "/" },
+    },
+    openGraph: {
+      type: "website",
+      siteName: brand.name,
+      title: t.meta.title,
+      description: t.meta.description,
+      url: `/${lang}`,
+      locale: lang === "fr" ? "fr_FR" : "en_US",
+      alternateLocale: lang === "fr" ? ["en_US"] : ["fr_FR"],
+    },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    formatDetection: { telephone: false },
   };
 }
 
